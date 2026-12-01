@@ -41,7 +41,7 @@ for (const [name, handler, body, expectedTitle] of [
     'John Chrysostom — Homilies on John',
   ],
 ]) {
-  test(`${name} summary uses Opus 5.5 medium with native Citations API`, async (t) => {
+  test(`${name} summary uses Haiku 5.5 medium with native Citations API`, async (t) => {
     const previousKey = process.env.ANTHROPIC_API_KEY;
     process.env.ANTHROPIC_API_KEY = 'test-only-key';
     t.after(() => {
@@ -57,7 +57,7 @@ for (const [name, handler, body, expectedTitle] of [
     t.mock.method(globalThis, 'fetch', async (_url, options) => {
       calls++;
       lastRequest = JSON.parse(options.body);
-      assert.equal(lastRequest.model, 'claude-opus-5-5');
+      assert.equal(lastRequest.model, 'claude-haiku-5-5');
       assert.equal(lastRequest.output_config.effort, 'medium');
       assert.equal('temperature' in lastRequest, false);
       assert.equal('format' in lastRequest.output_config, false);

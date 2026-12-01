@@ -118,7 +118,7 @@ test("POST /api/summary-daily falls back to live Anthropic API on filtered singl
   t.mock.method(globalThis, "fetch", async (_url, options) => {
     fetchCalls += 1
     const body = JSON.parse(options.body)
-    assert.equal(body.model, "claude-opus-5-5")
+    assert.equal(body.model, "claude-haiku-5-5")
     return {
       ok: true,
       json: async () => ({
